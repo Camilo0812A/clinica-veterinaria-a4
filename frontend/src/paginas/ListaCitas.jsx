@@ -1,0 +1,8 @@
+export default function ListaCitas() {
+  return (
+    <>
+      <h1>Citas</h1>
+      <p>Próximamente</p>
+    </>
+  )
+}

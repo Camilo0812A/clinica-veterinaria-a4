@@ -48,3 +48,91 @@ button:focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: var(--espacio-4);
 }
+
+button {
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  padding: var(--espacio-8) var(--espacio-16);
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: var(--acento);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.encabezado {
+  border-bottom: 1px solid var(--borde);
+  background: white;
+}
+
+.encabezado-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-16);
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--espacio-16);
+}
+
+.marca {
+  font-weight: 700;
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-8);
+  min-width: 0;
+}
+
+.sesion button {
+  flex-shrink: 0;
+}
+
+.foto-perfil {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+.nombre-usuario {
+  overflow-wrap: anywhere;
+}
+
+.login {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-16);
+}
+
+.login h1 {
+  margin: 0;
+}
+
+.mensaje-error {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-8);
+}
+
+.encabezado .mensaje-error {
+  flex-basis: 100%;
+}
+
+.mensaje-error p {
+  color: var(--error);
+}
+
+.estado-carga {
+  display: grid;
+  gap: var(--espacio-8);
+}
