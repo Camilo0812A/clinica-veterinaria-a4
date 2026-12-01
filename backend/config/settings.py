@@ -69,7 +69,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "drf_spectacular",
-    # Tus apps: agrégalas aquí
+    "clinica.apps.ClinicaConfig",
 ]
 
 MIDDLEWARE = [
