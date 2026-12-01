@@ -29,6 +29,11 @@ if not SECRET_KEY:
     SECRET_KEY = "solo-para-desarrollo-cambiala-en-render"
 DEBUG = os.environ.get("DEBUG", "False" if EN_RENDER else "True") == "True"
 
+# Proyecto de Firebase: la API solo acepta tokens emitidos para este proyecto
+FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID")
+if not FIREBASE_PROJECT_ID and EN_RENDER:
+    raise ImproperlyConfigured("Falta la variable de entorno FIREBASE_PROJECT_ID.")
+
 if EN_RENDER:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
@@ -69,10 +74,13 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "drf_spectacular",
+    "corsheaders",
     "clinica.apps.ClinicaConfig",
+    "cuentas",
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -82,6 +90,18 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+# ----------------------------------------------------------------------
+# CORS: solo los orígenes de la variable CORS_ALLOWED_ORIGINS, separados
+# por comas (dominio de Vercel; http://localhost:5173 solo en local).
+# La API no usa cookies, así que no se permiten credenciales.
+# ----------------------------------------------------------------------
+CORS_ALLOWED_ORIGINS = [
+    origen.strip()
+    for origen in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
+    if origen.strip()
+]
+CORS_ALLOW_CREDENTIALS = False
 
 ROOT_URLCONF = "config.urls"
 
@@ -152,6 +172,9 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 10,
+    # Autenticación con ID token de Firebase; leer es público, escribir pide sesión
+    "DEFAULT_AUTHENTICATION_CLASSES": ["cuentas.autenticacion.FirebaseAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticatedOrReadOnly"],
     # Rutas en texto (no imports): importar DRF aquí lo configuraría antes de tiempo
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
