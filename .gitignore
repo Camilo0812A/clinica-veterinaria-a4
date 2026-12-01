@@ -1,0 +1,25 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Dependencias y builds
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+
+# Sistema y editores
+.DS_Store
+.vscode/
+.idea/
+
+# Credenciales
+*serviceAccount*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
