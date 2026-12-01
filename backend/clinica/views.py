@@ -1,21 +1,30 @@
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
 from .filters import CitaFilter
 from .models import Cita, Mascota, Propietario
+from .permisos import EsCreadorOSoloLectura
 from .serializers import CitaSerializer, MascotaSerializer, PropietarioSerializer
 
 
-class PropietarioViewSet(ModelViewSet):
+class AsignarCreadorMixin:
+    def perform_create(self, serializer):
+        serializer.save(creado_por=self.request.user)
+
+
+class PropietarioViewSet(AsignarCreadorMixin, ModelViewSet):
+    permission_classes = [IsAuthenticatedOrReadOnly, EsCreadorOSoloLectura]
     queryset = Propietario.objects.order_by("id")
     serializer_class = PropietarioSerializer
     search_fields = ["nombre", "documento"]
 
 
-class MascotaViewSet(ModelViewSet):
+class MascotaViewSet(AsignarCreadorMixin, ModelViewSet):
+    permission_classes = [IsAuthenticatedOrReadOnly, EsCreadorOSoloLectura]
     queryset = Mascota.objects.select_related("propietario", "creado_por").order_by("id")
     serializer_class = MascotaSerializer
     filterset_fields = ["especie"]
@@ -30,7 +39,8 @@ class MascotaViewSet(ModelViewSet):
         return Response(serializer.data)
 
 
-class CitaViewSet(ModelViewSet):
+class CitaViewSet(AsignarCreadorMixin, ModelViewSet):
+    permission_classes = [IsAuthenticatedOrReadOnly, EsCreadorOSoloLectura]
     queryset = Cita.objects.select_related("mascota", "creado_por")
     serializer_class = CitaSerializer
     filterset_class = CitaFilter
