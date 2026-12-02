@@ -29,7 +29,7 @@ Clínica veterinaria (grupo A4, Programación Web UFPS). API en `backend/` (Djan
 
 # Seguridad
 ## Autenticación (Firebase)
-- La API verifica el ID token con `firebase_admin.auth.verify_id_token` en una clase de autenticación de DRF, antes de los permisos y de cualquier lógica. Esa función comprueba la firma (RS256, claves públicas de Google), la expiración, el emisor y que la audiencia sea `FIREBASE_PROJECT_ID`.
+- La API verifica el ID token con `google.oauth2.id_token.verify_firebase_token` (librería `google-auth`, sin credenciales de Google Cloud) en una clase de autenticación de DRF, antes de los permisos y de cualquier lógica. Esa función comprueba la firma (RS256, claves públicas de Google), la expiración y que la audiencia sea `FIREBASE_PROJECT_ID`; después la clase comprueba que el emisor sea `https://securetoken.google.com/<FIREBASE_PROJECT_ID>` y que `sub` (el uid) no esté vacío.
 - Prohibido leer el payload sin verificar (base64, `jwt.decode` sin firma, `verify=False`).
 - Solo se acepta `Authorization: Bearer <token>`. Escritura sin header: 401. Token mal formado, alterado o vencido: 401, nunca 403 ni 500. La clase define `authenticate_header` para que DRF responda 401.
 - Solo se aceptan tokens de inicio con Google (`firebase.sign_in_provider == "google.com"`).
