@@ -1,0 +1,21 @@
+meta {
+  name: 03 Otro usuario (403)
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{base}}/api/citas/{{cita_id}}/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token_otro}}
+}
+
+body:json {
+  {
+    "motivo": "Intento de edición por otra cuenta"
+  }
+}

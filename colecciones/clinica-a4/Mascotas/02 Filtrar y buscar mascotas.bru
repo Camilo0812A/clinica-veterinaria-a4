@@ -1,0 +1,16 @@
+meta {
+  name: 02 Filtrar y buscar mascotas
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base}}/api/mascotas/?especie=perro&search=Luna
+  body: none
+  auth: none
+}
+
+params:query {
+  especie: perro
+  search: Luna
+}

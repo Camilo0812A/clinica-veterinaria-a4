@@ -1,0 +1,24 @@
+meta {
+  name: 02 POST con token (201)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base}}/api/citas/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "mascota": {{mascota_id}},
+    "fecha_hora": "2026-12-21T10:00:00-05:00",
+    "motivo": "Vacuna de refuerzo",
+    "costo": "65000.00"
+  }
+}

@@ -1,0 +1,17 @@
+meta {
+  name: 02 Filtrar, buscar y ordenar citas
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base}}/api/citas/?estado=programada&search=vacuna&ordering=-costo
+  body: none
+  auth: none
+}
+
+params:query {
+  estado: programada
+  search: vacuna
+  ordering: -costo
+}

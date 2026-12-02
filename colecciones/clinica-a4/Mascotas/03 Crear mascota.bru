@@ -1,0 +1,25 @@
+meta {
+  name: 03 Crear mascota
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base}}/api/mascotas/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Luna",
+    "especie": "perro",
+    "raza": "Mestiza",
+    "fecha_nacimiento": "2022-05-10",
+    "propietario": {{propietario_id}}
+  }
+}

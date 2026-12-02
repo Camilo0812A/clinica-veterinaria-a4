@@ -1,0 +1,15 @@
+meta {
+  name: 09 Borrar cita
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{base}}/api/citas/{{cita_id}}/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

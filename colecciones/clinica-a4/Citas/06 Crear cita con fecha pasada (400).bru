@@ -1,0 +1,24 @@
+meta {
+  name: 06 Crear cita con fecha pasada (400)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base}}/api/citas/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "mascota": {{mascota_id}},
+    "fecha_hora": "2020-01-01T10:00:00-05:00",
+    "motivo": "Vacuna de refuerzo",
+    "costo": "65000.00"
+  }
+}
