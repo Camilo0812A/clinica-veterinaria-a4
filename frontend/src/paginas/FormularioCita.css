@@ -1,3 +1,25 @@
+.formulario-cita-pagina {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+/* El título pasa a ser el encabezado en degradado de la tarjeta */
+.formulario-cita-pagina > h1 {
+  margin: 0;
+  padding: var(--espacio-24);
+  border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+  color: white;
+  background:
+    radial-gradient(14rem 8rem at 95% 0%, rgb(251 191 36 / 0.45), transparent 70%),
+    var(--degradado-profundo);
+  animation: aparecer var(--lento) var(--curva) both;
+}
+
+.formulario-cita-pagina > .estado-carga,
+.formulario-cita-pagina > .mensaje-error {
+  margin-top: var(--espacio-16);
+}
+
 .formulario-cita,
 .formulario-cita fieldset {
   display: grid;
@@ -5,7 +27,13 @@
 }
 
 .formulario-cita {
-  max-width: 32rem;
+  padding: var(--espacio-24);
+  border: 1px solid var(--borde);
+  border-top: 0;
+  border-radius: 0 0 var(--radio-grande) var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra-elevada);
+  animation: subir var(--lento) var(--curva) both;
 }
 
 .formulario-cita fieldset {
@@ -17,48 +45,113 @@
 
 .formulario-cita-campo {
   display: grid;
-  gap: var(--espacio-4);
+  gap: var(--espacio-8);
 }
 
 .formulario-cita-campo label {
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
-.formulario-cita-campo :is(input, select) {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: var(--espacio-8);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: white;
-  color: var(--texto);
-  font: inherit;
+.formulario-cita-control {
+  position: relative;
 }
 
-.formulario-cita-campo :focus-visible {
-  outline: 2px solid var(--acento);
-  outline-offset: 2px;
+.formulario-cita-icono {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--teal-medio);
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: color var(--rapido) ease;
+}
+
+.formulario-cita-control:focus-within .formulario-cita-icono {
+  color: var(--acento);
+}
+
+.formulario-cita-campo :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--espacio-8) var(--espacio-16) var(--espacio-8) 44px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-medio);
+  background: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+  transition: border-color var(--rapido) ease, box-shadow var(--rapido) ease, background-color var(--rapido) ease;
+}
+
+.formulario-cita-campo :is(input, select):hover {
+  border-color: #94a3b8;
+}
+
+.formulario-cita-campo :is(input, select):focus-visible {
+  outline: none;
+  border-color: var(--teal-claro);
+  background: var(--superficie);
+  box-shadow: 0 0 0 4px rgb(20 184 166 / 0.3);
 }
 
 .formulario-cita-campo [aria-invalid="true"] {
   border-color: var(--error);
+  background: var(--error-fondo);
+}
+
+.formulario-cita-campo [aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 4px rgb(185 28 28 / 0.25);
 }
 
 .formulario-cita .formulario-cita-errores {
   color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
-.formulario-cita-acciones {
+.formulario-cita-error,
+p.formulario-cita-errores {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--espacio-8);
 }
 
-.formulario-cita .formulario-cita-cancelar {
-  border-color: var(--borde);
-  background: white;
-  color: var(--acento);
+.formulario-cita-error .icono,
+p.formulario-cita-errores .icono {
+  margin-top: 3px;
+}
+
+.formulario-cita-estado {
+  color: var(--texto);
+}
+
+.formulario-cita-acciones {
+  display: grid;
+  gap: var(--espacio-8);
+}
+
+.formulario-cita-acciones button[type="submit"] {
+  width: 100%;
+  min-height: 48px;
+  background: linear-gradient(135deg, var(--acento), var(--cian));
+  box-shadow: 0 6px 16px rgb(8 145 178 / 0.3);
+}
+
+.formulario-cita-acciones button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--acento-hover), #0e7490);
+  box-shadow: 0 8px 20px rgb(8 145 178 / 0.4);
+}
+
+@media (min-width: 480px) {
+  .formulario-cita-acciones {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .formulario-cita {
+    padding: var(--espacio-16);
+  }
 }

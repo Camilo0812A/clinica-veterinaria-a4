@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { LogOut, PawPrint } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import MensajeError from './MensajeError.jsx'
 
@@ -24,21 +25,34 @@ export default function Encabezado() {
   return (
     <header className="encabezado">
       <div className="encabezado-contenido">
-        <Link className="marca" to="/">Clínica Veterinaria A4</Link>
+        <Link className="marca" to="/">
+          <span className="marca-logo"><PawPrint size={20} aria-hidden="true" /></span>
+          <span className="marca-texto">Clínica Veterinaria A4</span>
+        </Link>
         {cargandoSesion ? (
           <p role="status">Cargando…</p>
         ) : (
           <div className="sesion">
-            {usuario?.photoURL && (
-              <img
-                className="foto-perfil"
-                src={usuario.photoURL}
-                alt="Foto de perfil"
-                referrerPolicy="no-referrer"
-              />
+            {usuario && (
+              <span className="sesion-pildora">
+                {usuario.photoURL && (
+                  <img
+                    className="foto-perfil"
+                    src={usuario.photoURL}
+                    alt="Foto de perfil"
+                    referrerPolicy="no-referrer"
+                  />
+                )}
+                <span className="nombre-usuario">{usuario.displayName}</span>
+              </span>
             )}
-            {usuario && <span className="nombre-usuario">{usuario.displayName}</span>}
-            <button type="button" onClick={manejarSesion} disabled={procesandoSesion}>
+            <button
+              type="button"
+              className={usuario ? 'boton-fantasma' : undefined}
+              onClick={manejarSesion}
+              disabled={procesandoSesion}
+            >
+              {usuario && !procesandoSesion && <LogOut size={16} aria-hidden="true" />}
               {procesandoSesion ? 'Cargando…' : usuario ? 'Salir' : 'Entrar con Google'}
             </button>
           </div>

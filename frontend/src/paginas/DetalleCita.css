@@ -1,9 +1,15 @@
 .detalle-cita,
-.detalle-cita-contenido {
+.detalle-cita-contenido,
+.detalle-cita-cuerpo {
   display: grid;
   justify-items: start;
   gap: var(--espacio-16);
   overflow-wrap: anywhere;
+}
+
+.detalle-cita {
+  max-width: 48rem;
+  margin: 0 auto;
 }
 
 .detalle-cita h1 {
@@ -11,26 +17,197 @@
 }
 
 .detalle-cita-contenido {
-  box-sizing: border-box;
   width: 100%;
-  padding: var(--espacio-16);
+  gap: 0;
+  overflow: hidden;
   border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: white;
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra-elevada);
+  animation: pop 400ms var(--curva) both;
 }
 
+.detalle-cita-mascota {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-16);
+  width: 100%;
+  padding: var(--espacio-32) var(--espacio-24);
+  color: white;
+  background:
+    radial-gradient(18rem 10rem at 90% 0%, rgb(251 191 36 / 0.45), transparent 70%),
+    var(--degradado-profundo);
+  font-size: 1.5rem;
+}
+
+.detalle-cita-mascota .avatar-mascota {
+  color: var(--acento);
+  background: white;
+  box-shadow: 0 0 0 5px rgb(255 255 255 / 0.3);
+}
+
+.detalle-cita-cuerpo {
+  width: 100%;
+  padding: var(--espacio-24);
+}
+
+.avatar-mascota {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, var(--teal-claro), var(--cian));
+  box-shadow: 0 4px 12px rgb(8 145 178 / 0.35);
+}
+
+.avatar-grande {
+  width: 72px;
+  height: 72px;
+}
+
+/* Datos de la cita (también en lista e historial) */
 .cita-datos {
   display: grid;
-  gap: var(--espacio-8);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--espacio-16);
+  width: 100%;
   margin: 0;
 }
 
+.cita-datos > div {
+  min-width: 0;
+}
+
 .cita-datos dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--secundario);
 }
 
 .cita-datos dd {
   margin: 0;
+  font-weight: 500;
+}
+
+/* Baldosas (detalle) */
+.cita-baldosas {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.cita-baldosas .cita-baldosa {
+  padding: var(--espacio-16);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--teal-claro);
+  border-radius: var(--radio-medio);
+  background: linear-gradient(135deg, #ffffff, var(--acento-fondo));
+  transition: transform var(--normal) var(--curva), box-shadow var(--normal) ease;
+}
+
+.cita-baldosas .cita-baldosa:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-suave);
+}
+
+.cita-baldosas .cita-baldosa dt svg {
+  color: var(--teal-medio);
+}
+
+.cita-baldosas .cita-dato-fecha {
+  border-left-color: var(--ambar);
+  background: linear-gradient(135deg, #ffffff, #fffbeb);
+}
+
+.cita-baldosas .cita-dato-fecha dt svg {
+  color: var(--ambar-fuerte);
+}
+
+/* Fecha / hora */
+.cita-datos time {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-8);
+}
+
+.mini-calendario {
+  display: inline-grid;
+  justify-items: center;
+  overflow: hidden;
+  width: 48px;
+  border: 1px solid #fcd34d;
+  border-radius: var(--radio);
+  background: var(--ambar-suave);
+  line-height: 1;
+  text-align: center;
+}
+
+.mini-calendario-mes {
+  width: 100%;
+  padding: 3px 0;
+  color: white;
+  background: var(--ambar-fuerte);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mini-calendario-dia {
+  padding: 4px 0 5px;
+  color: var(--ambar-texto);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.cita-dato-icono {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-8);
+  color: var(--texto);
+}
+
+.cita-dato-icono svg {
+  color: var(--teal-medio);
+}
+
+.cita-costo {
+  display: inline-block;
+  color: var(--ambar-texto);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cita-creador {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-8);
+}
+
+.cita-inicial {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, var(--teal-claro), var(--cian));
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.enlace-historial {
+  font-weight: 600;
 }
 
 .cita-acciones {
@@ -40,17 +217,31 @@
   gap: var(--espacio-8) var(--espacio-16);
 }
 
+.cita-acciones .boton-secundario {
+  border-color: var(--teal-claro);
+  box-shadow: 0 4px 12px rgb(20 184 166 / 0.2);
+}
+
+.cita-acciones .boton-peligro {
+  background: var(--error-fondo);
+}
+
 .cita-acciones .estado-carga,
 .cita-error {
   flex-basis: 100%;
 }
 
-.cita-borrar {
-  color: var(--error);
-  background: white;
-  border-color: var(--error);
-}
-
 .cita-error {
   color: var(--error);
+}
+
+@media (max-width: 480px) {
+  .detalle-cita-mascota {
+    padding: var(--espacio-24) var(--espacio-16);
+    font-size: 1.25rem;
+  }
+
+  .detalle-cita-cuerpo {
+    padding: var(--espacio-16);
+  }
 }
