@@ -1,0 +1,56 @@
+.detalle-cita,
+.detalle-cita-contenido {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-16);
+  overflow-wrap: anywhere;
+}
+
+.detalle-cita h1 {
+  margin: 0;
+}
+
+.detalle-cita-contenido {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--espacio-16);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: white;
+}
+
+.cita-datos {
+  display: grid;
+  gap: var(--espacio-8);
+  margin: 0;
+}
+
+.cita-datos dt {
+  font-weight: 600;
+}
+
+.cita-datos dd {
+  margin: 0;
+}
+
+.cita-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-8) var(--espacio-16);
+}
+
+.cita-acciones .estado-carga,
+.cita-error {
+  flex-basis: 100%;
+}
+
+.cita-borrar {
+  color: var(--error);
+  background: white;
+  border-color: var(--error);
+}
+
+.cita-error {
+  color: var(--error);
+}
