@@ -1,0 +1,21 @@
+meta {
+  name: 07 Editar cita
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{base}}/api/citas/{{cita_id}}/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "motivo": "Vacuna de refuerzo y revisión general"
+  }
+}

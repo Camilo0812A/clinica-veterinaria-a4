@@ -1,0 +1,24 @@
+meta {
+  name: 03 Crear propietario
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base}}/api/propietarios/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Laura Ejemplo",
+    "documento": "1000000001",
+    "telefono": "3000000000",
+    "correo": "laura@example.com"
+  }
+}

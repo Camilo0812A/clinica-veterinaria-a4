@@ -1,0 +1,15 @@
+meta {
+  name: 02 Yo
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base}}/api/yo/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

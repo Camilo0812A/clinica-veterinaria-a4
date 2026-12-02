@@ -1,0 +1,16 @@
+meta {
+  name: 03 Filtrar citas por rango de fechas
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base}}/api/citas/?fecha_hora__date__gte=2026-12-01&fecha_hora__date__lte=2026-12-31
+  body: none
+  auth: none
+}
+
+params:query {
+  fecha_hora__date__gte: 2026-12-01
+  fecha_hora__date__lte: 2026-12-31
+}
