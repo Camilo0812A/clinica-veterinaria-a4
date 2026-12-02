@@ -5,16 +5,16 @@ meta {
 }
 
 post {
-  url: {{base}}/api/citas/
+  url: https://clinica-veterinaria-a4-api.onrender.com/api/citas/
   body: json
   auth: none
 }
 
 body:json {
   {
-    "mascota": {{mascota_id}},
-    "fecha_hora": "2026-12-21T10:00:00-05:00",
-    "motivo": "Vacuna de refuerzo",
-    "costo": "65000.00"
+    "mascota": 2,
+    "fecha_hora": "2026-12-20T09:00",
+    "motivo": "Evidencia de la entrega",
+    "costo": 35000
   }
 }
