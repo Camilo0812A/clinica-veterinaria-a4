@@ -1,0 +1,97 @@
+.lista-citas {
+  display: grid;
+  gap: var(--espacio-16);
+}
+
+.lista-citas-encabezado,
+.lista-citas-filtros,
+.lista-citas-busqueda,
+.lista-citas-paginacion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-8);
+}
+
+.lista-citas-encabezado,
+.lista-citas-filtros,
+.lista-citas-paginacion {
+  flex-wrap: wrap;
+}
+
+.lista-citas-encabezado {
+  justify-content: space-between;
+}
+
+.lista-citas-encabezado h1,
+.lista-citas-tarjeta h2 {
+  margin: 0;
+}
+
+.lista-citas-nueva {
+  padding: var(--espacio-8) var(--espacio-16);
+  border-radius: var(--radio);
+  color: white;
+  background: var(--acento);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lista-citas-filtros {
+  align-items: end;
+  gap: var(--espacio-16);
+}
+
+.lista-citas-filtros form {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.lista-citas-filtros label {
+  display: block;
+  margin-bottom: var(--espacio-4);
+  font-weight: 600;
+}
+
+.lista-citas-filtros input,
+.lista-citas-filtros select {
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: var(--espacio-8);
+  border: 1px solid var(--secundario);
+  border-radius: var(--radio);
+  font: inherit;
+  color: var(--texto);
+  background: white;
+}
+
+.lista-citas-filtros input {
+  flex: 1;
+}
+
+.lista-citas-filtros :is(input, select):focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: var(--espacio-4);
+}
+
+.lista-citas-tarjeta {
+  display: grid;
+  gap: var(--espacio-16);
+  padding: var(--espacio-16);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.lista-citas-paginacion {
+  justify-content: space-between;
+}
+
+.lista-citas-paginacion button {
+  padding-inline: var(--espacio-8);
+}
+
+.lista-citas-paginacion button:disabled {
+  cursor: default;
+}
