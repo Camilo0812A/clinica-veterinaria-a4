@@ -20,10 +20,14 @@ Clínica veterinaria (grupo A4, Programación Web UFPS). API en `backend/` (Djan
 - Una rama por tarea; todo entra a `main` por PR revisado por otro integrante.
 
 # Diseño
-- Tipografía: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`, base 16px.
-- Acento #0f766e. Grises: #0f172a texto, #64748b secundario, #e2e8f0 bordes, #f8fafc fondo. Error #b91c1c.
-- Espaciado 4, 8, 16, 24, 32 px. Bordes redondeados de 8px.
-- CSS plano en `frontend/src/index.css`, sin librerías de UI.
+- Tipografía: Plus Jakarta Sans (400, 500, 600, 700) desde Google Fonts, con fallback `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; base 16px.
+- Acento teal #0f766e (hover #115e59). Fondo #f6fbfa, superficies blancas. Grises slate: #0f172a texto, #64748b secundario, #e2e8f0 bordes. Error #b91c1c. Contraste AA.
+- Estados de cita como etiquetas (badges): programada = teal, atendida = verde, cancelada = gris con texto tachado suave.
+- Espaciado 4, 8, 16, 24, 32 px. Radios 8px (controles) y 16px (tarjetas). Colores, radios, sombras, espaciado y duraciones son variables en `:root` de `index.css`; no escribir valores sueltos.
+- CSS plano en `frontend/src/index.css` y un `.css` por página, sin librerías de UI.
+- Íconos: solo `lucide-react` (versión fija, sin `^`). Los decorativos llevan `aria-hidden="true"`.
+- Animaciones solo con CSS, de 150 a 250 ms (entrada escalonada de tarjetas con variable `--i`, fade-in de página, `scale(.98)` al presionar, shimmer en skeletons). Todo se desactiva con `@media (prefers-reduced-motion: reduce)`.
+- Contenido centrado con ancho máximo de ~1100px; sin scroll horizontal a 375px.
 - Cada campo con su etiqueta, foco visible, botones deshabilitados mientras envían. Revisar en ancho de celular.
 - Toda petición muestra estado de carga y de error; si tarda, avisar que el servidor está despertando.
 

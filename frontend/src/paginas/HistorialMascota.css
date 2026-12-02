@@ -2,7 +2,15 @@
   display: grid;
   justify-items: start;
   gap: var(--espacio-16);
+  max-width: 48rem;
+  margin: 0 auto;
   overflow-wrap: anywhere;
+}
+
+.historial-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-16);
 }
 
 .historial-mascota h1,
@@ -10,15 +18,89 @@
   margin: 0;
 }
 
-.historial-tarjeta {
-  box-sizing: border-box;
-  display: grid;
+.historial-mascota .estado-vacio,
+.historial-linea {
   width: 100%;
+}
+
+.historial-linea {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-24);
+  padding-left: var(--espacio-32);
+}
+
+.historial-linea::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--teal-claro), var(--cian) 55%, var(--ambar));
+}
+
+.historial-tarjeta {
+  --punto: var(--acento);
+  --franja: #0f766e;
+  --franja-2: #14b8a6;
+  position: relative;
+  display: grid;
   gap: var(--espacio-16);
-  padding: var(--espacio-16);
+  padding: var(--espacio-24) var(--espacio-24) var(--espacio-16);
   border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: white;
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra-suave);
+  animation: pop 350ms var(--curva) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+  transition: transform var(--normal) var(--curva), box-shadow var(--normal) ease;
+}
+
+.historial-tarjeta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--franja) 22%, transparent);
+}
+
+/* Franja de color superior, recortada al radio de la tarjeta */
+.historial-tarjeta::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  left: -1px;
+  height: 6px;
+  border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+  background: linear-gradient(90deg, var(--franja), var(--franja-2));
+}
+
+.historial-tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: -29px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--fondo);
+  border-radius: 50%;
+  background: var(--punto);
+  box-shadow: 0 0 0 1px var(--punto);
+}
+
+.historial-programada::before {
+  animation: pulso 2s ease-out infinite;
+}
+
+.historial-atendida { --punto: #15803d; --franja: #15803d; --franja-2: #4ade80; }
+.historial-cancelada { --punto: #94a3b8; --franja: #94a3b8; --franja-2: #cbd5e1; }
+
+.historial-tarjeta h2 a {
+  color: var(--texto);
+}
+
+.historial-tarjeta h2 a:hover {
+  color: var(--acento);
 }
 
 .historial-acciones {
@@ -28,13 +110,13 @@
   gap: var(--espacio-8) var(--espacio-16);
 }
 
-.historial-cancelar {
-  color: var(--error);
-  background: white;
-  border-color: var(--error);
-}
-
 .historial-error {
   margin: 0;
   color: var(--error);
+}
+
+@media (max-width: 480px) {
+  .historial-tarjeta {
+    padding: var(--espacio-24) var(--espacio-16) var(--espacio-16);
+  }
 }

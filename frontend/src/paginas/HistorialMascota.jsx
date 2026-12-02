@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { CalendarX, Ban } from 'lucide-react'
 import { pedir } from '../api.js'
 import Cargando from '../componentes/Cargando.jsx'
 import MensajeError from '../componentes/MensajeError.jsx'
+import Migas from '../componentes/Migas.jsx'
+import useTitulo from '../componentes/useTitulo.js'
 import { useAuth } from '../context/AuthContext.jsx'
-import { DatosCita } from './DetalleCita.jsx'
+import { AvatarMascota, DatosCita } from './DetalleCita.jsx'
 import './HistorialMascota.css'
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', {
@@ -73,14 +76,18 @@ function Historial({ id }) {
   const mascota = carga?.mascota.ok ? carga.mascota.datos : null
   const noExiste = carga?.mascota.status === 404
   const fallo = carga && !noExiste && !(mascota && carga.historial.ok)
+  useTitulo(mascota ? `Historial de ${mascota.nombre}` : 'Historial de la mascota')
   const sinRed = carga?.mascota.status === 0 || carga?.historial.status === 0
 
   return (
     <section className="historial-mascota">
-      <Link to="/">Volver a citas</Link>
-      <h1>{mascota ? `Historial de ${mascota.nombre}` : 'Historial de la mascota'}</h1>
+      <Migas actual={mascota ? `Historial de ${mascota.nombre}` : 'Historial'} />
+      <div className="historial-titulo">
+        {mascota && <AvatarMascota especie={mascota.especie} grande />}
+        <h1>{mascota ? `Historial de ${mascota.nombre}` : 'Historial de la mascota'}</h1>
+      </div>
       {!carga && <Cargando />}
-      {noExiste && <p role="alert">La mascota no existe</p>}
+      {noExiste && <p role="alert" className="historial-error">La mascota no existe</p>}
       {fallo && (
         <MensajeError
           mensaje={sinRed ? 'No se pudo conectar con el servidor.' : 'No se pudo cargar el historial.'}
@@ -89,19 +96,26 @@ function Historial({ id }) {
       )}
       {mascota && carga.historial.ok && (
         <>
-          {citas.length === 0 && <p>Esta mascota no tiene citas.</p>}
-          {citas.map((cita) => (
-            <article className="historial-tarjeta" key={cita.id}>
+          {citas.length === 0 && (
+            <div className="estado-vacio">
+              <CalendarX className="icono-grande" size={48} aria-hidden="true" />
+              <p>Esta mascota no tiene citas.</p>
+            </div>
+          )}
+          <div className="historial-linea">
+          {citas.map((cita, indice) => (
+            <article className={`historial-tarjeta historial-${cita.estado}`} key={cita.id} style={{ '--i': indice }}>
               <h2><Link to={`/citas/${cita.id}`}>{formatoFecha.format(new Date(cita.fecha_hora))}</Link></h2>
               <DatosCita cita={cita} />
               {cita.estado === 'programada' && idApi !== null && cita.creado_por === idApi && (
                 <div className="historial-acciones">
                   <button
                     type="button"
-                    className="historial-cancelar"
+                    className="historial-cancelar boton-peligro"
                     disabled={cancelando !== null}
                     onClick={() => cancelar(cita.id)}
                   >
+                    <Ban size={16} aria-hidden="true" />
                     {cancelando === cita.id ? 'Cancelando…' : 'Cancelar cita'}
                   </button>
                   {cancelando === cita.id && <Cargando />}
@@ -110,6 +124,7 @@ function Historial({ id }) {
               {errores[cita.id] && <p role="alert" className="historial-error">{errores[cita.id]}</p>}
             </article>
           ))}
+          </div>
         </>
       )}
     </section>

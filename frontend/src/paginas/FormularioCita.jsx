@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { Banknote, Calendar, CircleAlert, PawPrint, Save, Type } from 'lucide-react'
 import { pedir } from '../api.js'
 import Cargando from '../componentes/Cargando.jsx'
 import MensajeError from '../componentes/MensajeError.jsx'
+import Migas from '../componentes/Migas.jsx'
+import useTitulo from '../componentes/useTitulo.js'
 import './FormularioCita.css'
 
 const campos = [
@@ -11,6 +14,8 @@ const campos = [
   { nombre: 'motivo', etiqueta: 'Motivo', tipo: 'text' },
   { nombre: 'costo', etiqueta: 'Costo', tipo: 'number', paso: '0.01' },
 ]
+
+const iconosCampo = { mascota: PawPrint, fecha_hora: Calendar, motivo: Type, costo: Banknote }
 
 const mensajes = {
   0: 'No se pudo conectar con el servidor.',
@@ -24,7 +29,12 @@ function Errores({ id, mensajes }) {
 
   return (
     <div id={id} className="formulario-cita-errores" role="alert">
-      {mensajes.map((mensaje, indice) => <div key={indice}>{mensaje}</div>)}
+      {mensajes.map((mensaje, indice) => (
+        <div className="formulario-cita-error" key={indice}>
+          <CircleAlert className="icono" size={16} aria-hidden="true" />
+          <span>{mensaje}</span>
+        </div>
+      ))}
     </div>
   )
 }
@@ -36,6 +46,7 @@ export default function FormularioCita() {
 
 function CamposCita({ id }) {
   const navegar = useNavigate()
+  useTitulo(id ? 'Editar cita' : 'Nueva cita')
   const ruta = id ? `/api/citas/${id}/` : '/api/citas/'
   const [mascotas, setMascotas] = useState([])
   const [valores, setValores] = useState({ mascota: '', fecha_hora: '', motivo: '', costo: '' })
@@ -120,7 +131,8 @@ function CamposCita({ id }) {
   }
 
   return (
-    <>
+    <div className="formulario-cita-pagina">
+      <Migas actual={id ? 'Editar cita' : 'Nueva cita'} />
       <h1>{id ? 'Editar cita' : 'Nueva cita'}</h1>
       {cargando && <Cargando />}
       {errorCarga && <MensajeError mensaje={errorCarga} reintentar={reintentarCarga} />}
@@ -130,6 +142,7 @@ function CamposCita({ id }) {
           {errorGuardado === 0 && <MensajeError mensaje={mensajes[0]} reintentar={guardar} />}
           {errorGuardado !== null && errorGuardado !== 0 && (
             <p className="formulario-cita-errores" role="alert">
+              <CircleAlert className="icono" size={16} aria-hidden="true" />
               {mensajes[errorGuardado] ?? 'No se pudo guardar la cita.'}
             </p>
           )}
@@ -149,6 +162,8 @@ function CamposCita({ id }) {
               return (
                 <div className="formulario-cita-campo" key={nombre}>
                   <label htmlFor={campoId}>{etiqueta}</label>
+                  <div className="formulario-cita-control">
+                  {(() => { const Icono = iconosCampo[nombre]; return <Icono className="icono formulario-cita-icono" size={18} aria-hidden="true" /> })()}
                   {nombre === 'mascota' ? (
                     <select {...atributos}>
                       <option value="">Selecciona una mascota</option>
@@ -159,14 +174,18 @@ function CamposCita({ id }) {
                   ) : (
                     <input {...atributos} type={tipo} step={paso} />
                   )}
+                  </div>
                   <Errores id={errorId} mensajes={errores[nombre]} />
                 </div>
               )
             })}
-            {id && <p><strong>Estado</strong> {estado}</p>}
+            {id && <p className="formulario-cita-estado"><strong>Estado</strong> {estado}</p>}
             <div className="formulario-cita-acciones">
-              <button type="submit" disabled={guardando}>{guardando ? 'Guardando…' : 'Guardar'}</button>
-              <button type="button" className="formulario-cita-cancelar" onClick={() => navegar(-1)}>
+              <button type="submit" disabled={guardando}>
+                <Save size={18} aria-hidden="true" />
+                {guardando ? 'Guardando…' : 'Guardar'}
+              </button>
+              <button type="button" className="formulario-cita-cancelar boton-secundario" onClick={() => navegar(-1)}>
                 Cancelar
               </button>
             </div>
@@ -174,6 +193,6 @@ function CamposCita({ id }) {
           {guardando && <Cargando />}
         </form>
       )}
-    </>
+    </div>
   )
 }
